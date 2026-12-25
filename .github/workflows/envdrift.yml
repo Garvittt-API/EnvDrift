@@ -1,0 +1,24 @@
+name: EnvDrift
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  envdrift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Builds dist/action.js at the repo root
+      - name: Install dependencies and build
+        run: |
+          npm install
+          npm run build
+
+      - name: Run EnvDrift
+        uses: ./            # <-- Changed from ./action to ./
+        with:
+          path: .
+          fail-on-drift: true

@@ -1,0 +1,19 @@
+name: "EnvDrift"
+description: "Detect environment variable drift between code and .env.example"
+inputs:
+  path:
+    description: "Directory to scan"
+    required: false
+    default: "."
+  fail-on-drift:
+    description: "Fail the action when drift is detected"
+    required: false
+    default: "true"
+outputs:
+  missing:
+    description: "JSON array of keys used in code but missing from .env.example"
+  unused:
+    description: "JSON array of keys in .env.example but unused in code"
+runs:
+  using: 'node20'
+  main: 'dist/action.cjs'
