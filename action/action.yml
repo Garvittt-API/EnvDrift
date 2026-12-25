@@ -16,4 +16,4 @@ outputs:
     description: "JSON array of keys in .env.example but unused in code"
 runs:
   using: "node20"
-  main: "dist/action.js"
+  main: "dist/action.cjs"

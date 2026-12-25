@@ -16,6 +16,7 @@ export default defineConfig([
     format: ['cjs'],
     target: 'es2022',
     outDir: 'dist',
+    noExternal: [/.*/],
     outExtension() {
       return { js: '.cjs' }
     },

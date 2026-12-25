@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Builds dist/action.js at the repo root
+      # Builds dist/action.cjs at the repo root
       - name: Install dependencies and build
         run: |
           npm install
