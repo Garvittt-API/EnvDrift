@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { computeDrift, renderReport } from "./report.js";
 import { scanCode, scanEnvExample } from "./scanner.js";
 
 const program = new Command();
@@ -13,17 +14,14 @@ program
   .description("Scan for environment variable drift")
   .argument("[path]", "directory to scan", ".")
   .option("--json", "print the report as JSON")
-  .action(async (scanPath: string) => {
-    const keys = await scanEnvExample(scanPath);
+  .action(async (scanPath: string, options: { json?: boolean }) => {
+    const exampleKeys = await scanEnvExample(scanPath);
     const codeMatches = await scanCode(scanPath);
-    const uniqueCodeKeys = [...new Set(codeMatches.map((match) => match.key))];
-    console.log(`EnvDrift v0.0.1 — scan target: ${scanPath}`);
-    console.log(`${keys.size} keys in .env.example`);
-    console.log(`${uniqueCodeKeys.length} unique keys in code`);
-    for (const key of uniqueCodeKeys.slice(0, 5)) {
-      console.log(key);
-    }
-    process.exit(0);
+    const codeKeys = new Set(codeMatches.map((match) => match.key));
+    const drift = computeDrift(codeKeys, exampleKeys);
+    console.log(renderReport(drift, { json: Boolean(options.json) }));
+    const hasDrift = drift.missing.length > 0 || drift.unused.length > 0;
+    process.exit(hasDrift ? 1 : 0);
   });
 
 program
