@@ -1,6 +1,6 @@
 {
   "name": "@xo.garvittt/envdrift",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "description": "Find env var drift in your repo in 2 seconds.",
   "license": "MIT",
@@ -44,6 +44,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/picomatch": "^4.0.3",
     "tsup": "^9.0.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
