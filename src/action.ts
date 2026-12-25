@@ -1,6 +1,6 @@
 import * as core from "@actions/core";
-import { computeDrift, renderReport } from "./report.js";
-import { scanCode, scanEnvExample } from "./scanner.js";
+import { renderReport } from "./report.js";
+import { scanDrift } from "./scanner.js";
 
 async function run(): Promise<void> {
   const scanPath = process.env.INPUT_PATH || ".";
@@ -9,10 +9,7 @@ async function run(): Promise<void> {
     ? true
     : !["false", "0", "no"].includes(failOnDriftEnv.trim().toLowerCase());
 
-  const exampleKeys = await scanEnvExample(scanPath);
-  const codeMatches = await scanCode(scanPath);
-  const codeKeys = new Set(codeMatches.map((match) => match.key));
-  const drift = computeDrift(codeKeys, exampleKeys);
+  const drift = await scanDrift(scanPath);
 
   core.info(renderReport(drift, { json: false }));
   core.setOutput("missing", JSON.stringify(drift.missing));

@@ -1,6 +1,6 @@
 {
   "name": "@xo.garvittt/envdrift",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Find env var drift in your repo in 2 seconds.",
   "license": "MIT",
