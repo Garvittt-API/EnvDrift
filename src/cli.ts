@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { scanEnvExample } from "./scanner.js";
 
 const program = new Command();
 
@@ -12,8 +13,10 @@ program
   .description("Scan for environment variable drift")
   .argument("[path]", "directory to scan", ".")
   .option("--json", "print the report as JSON")
-  .action((scanPath: string) => {
+  .action(async (scanPath: string) => {
+    const keys = await scanEnvExample(scanPath);
     console.log(`EnvDrift v0.0.1 — scan target: ${scanPath}`);
+    console.log(`${keys.size} keys in .env.example`);
     process.exit(0);
   });
 
