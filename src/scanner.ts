@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { parseEnvExample } from "./parsers/env-example.js";
 
+export { scanCode } from "./parsers/code.js";
+
 export async function scanEnvExample(rootDir: string): Promise<Set<string>> {
   const filePath = path.join(rootDir, ".env.example");
 
