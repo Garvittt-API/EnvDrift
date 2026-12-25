@@ -103,6 +103,19 @@ services:
 
     expect(await scanCode(dir)).toEqual([{ key: "REAL_KEY", file: "app.ts", line: 3 }]);
   });
+
+  it("ignores test files, test directories, and examples by default", async () => {
+    const dir = await fixture({
+      "app.ts": "const value = process.env.REAL_KEY;\n",
+      "app.test.ts": "const value = process.env.TEST_KEY;\n",
+      "app.spec.ts": "const value = process.env.SPEC_KEY;\n",
+      "tests/helper.ts": "const value = process.env.TESTS_DIR_KEY;\n",
+      "__tests__/helper.ts": "const value = process.env.SNAPSHOT_DIR_KEY;\n",
+      "examples/demo/src/app.ts": "const value = process.env.EXAMPLE_KEY;\n",
+    });
+
+    expect(await scanCode(dir)).toEqual([{ key: "REAL_KEY", file: "app.ts", line: 1 }]);
+  });
 });
 
 async function fixture(files: Record<string, string>): Promise<string> {

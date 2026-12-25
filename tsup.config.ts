@@ -7,9 +7,6 @@ export default defineConfig([
     target: "es2022",
     outDir: "dist",
     clean: true,
-    banner: {
-      js: "#!/usr/bin/env node",
-    },
   },
   {
     entry: { action: "src/action.ts" },

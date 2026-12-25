@@ -15,6 +15,11 @@ const IGNORE_PATTERNS = [
   "**/coverage/**",
   "**/.venv/**",
   "**/venv/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/tests/**",
+  "**/__tests__/**",
+  "**/examples/**",
 ];
 
 const KEY_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;

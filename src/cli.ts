@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { Command } from "commander";
 import { computeDrift, renderReport } from "./report.js";
 import { scanCode, scanEnvExample } from "./scanner.js";

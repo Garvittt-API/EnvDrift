@@ -1,16 +1,16 @@
 {
-  "name": "envdrift",
-  "version": "0.0.1",
+  "name": "@xo.garvittt/envdrift",
+  "version": "1.0.1",
   "type": "module",
   "description": "Find env var drift in your repo in 2 seconds.",
   "license": "MIT",
-  "homepage": "https://github.com/<username>/envdrift",
+  "homepage": "https://github.com/Garvittt-API/envdrift",
   "repository": {
     "type": "git",
-    "url": "https://github.com/<username>/envdrift.git"
+    "url": "git+https://github.com/Garvittt-API/envdrift.git"
   },
   "bugs": {
-    "url": "https://github.com/<username>/envdrift/issues"
+    "url": "https://github.com/Garvittt-API/envdrift/issues"
   },
   "keywords": [
     "env",
@@ -26,7 +26,7 @@
     "dist"
   ],
   "bin": {
-    "envdrift": "./dist/cli.js"
+    "envdrift": "dist/cli.js"
   },
   "scripts": {
     "build": "tsup",
